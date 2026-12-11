@@ -23,10 +23,18 @@ Or do it yourself:
 
 ```bash
 git clone https://github.com/sayanthp68/video-watch ~/.claude/skills/video-watch
-brew install yt-dlp ffmpeg whisper-cpp
+brew install yt-dlp ffmpeg whisper-cpp   # Mac
 ```
 
-Needs a Mac with [Homebrew](https://brew.sh).
+**Mac:** needs [Homebrew](https://brew.sh).
+
+**Windows:** Claude Code runs this through Git Bash (part of Git for Windows, which Claude Code already needs). Install the tools with:
+
+```bash
+winget install yt-dlp.yt-dlp Gyan.FFmpeg
+```
+
+Then download `whisper-bin-x64.zip` from the [whisper.cpp releases](https://github.com/ggml-org/whisper.cpp/releases/latest) and unzip it so `whisper-cli.exe` sits in `~/.local/whisper-cpp/`. Or just ask Claude to do it.
 
 ## Use
 

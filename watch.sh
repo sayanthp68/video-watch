@@ -9,8 +9,16 @@ EVERY="${3:-}"
 MODEL_NAME="${WHISPER_MODEL:-small}"   # tiny|base|small|medium; bigger = more accurate, slower, more memory
 MODEL="$HOME/.cache/whisper-cpp/ggml-$MODEL_NAME.bin"
 
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*)  # Windows (Git Bash, which Claude Code uses)
+    # winget links and the whisper folder, so tools work without restarting Claude Code
+    PATH="$PATH:$(cygpath -u "${LOCALAPPDATA:-}")/Microsoft/WinGet/Links:$HOME/.local/whisper-cpp"
+    INSTALL="winget install yt-dlp.yt-dlp Gyan.FFmpeg; whisper-cli: unzip whisper-bin-x64.zip from https://github.com/ggml-org/whisper.cpp/releases/latest so whisper-cli.exe sits in ~/.local/whisper-cpp/" ;;
+  *) INSTALL="brew install yt-dlp ffmpeg whisper-cpp" ;;
+esac
+
 for t in yt-dlp ffmpeg ffprobe whisper-cli; do
-  command -v "$t" >/dev/null || { echo "missing $t: brew install yt-dlp ffmpeg whisper-cpp" >&2; exit 1; }
+  command -v "$t" >/dev/null || { echo "missing $t: $INSTALL" >&2; exit 1; }
 done
 
 mkdir -p "$OUT/frames"
